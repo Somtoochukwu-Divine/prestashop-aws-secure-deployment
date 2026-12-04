@@ -210,6 +210,22 @@ sudo systemctl enable --now apache2
 sudo systemctl restart apache2
 ```
 
+**Apache rewrite configuration for fresh reproductions:** Enabling `mod_rewrite` loads the module, but Apache must also permit the PrestaShop `.htaccess` rules to run. The following optional configuration enables overrides for the PrestaShop document root. Apply it if you use PrestaShop's rewrite rules or Friendly URLs:
+
+```bash
+sudo tee /etc/apache2/conf-available/prestashop.conf > /dev/null <<'EOF'
+<Directory /var/www/html>
+    AllowOverride All
+    Require all granted
+</Directory>
+EOF
+
+sudo a2enconf prestashop
+sudo systemctl reload apache2
+```
+
+This follows the [PrestaShop Apache configuration guidance](https://devdocs.prestashop-project.org/8/basics/installation/advanced/httpd/).
+
 ## 5. Run the PrestaShop installation wizard
 
 ![PrestaShop installer database connection test](screenshots/07_PrestaShop_RDS_Connection_Verified.png)
@@ -315,6 +331,8 @@ The following checks were completed:
 4. **High Availability and Scalability:** The deployment uses a single EC2 web server and a single RDS database instance. For production, consider a Multi-AZ RDS deployment and an EC2 Auto Scaling Group behind an Application Load Balancer to improve availability and accommodate changing traffic levels.
 
 5. **Back Office Access-Path Hardening:** PrestaShop uses a randomized administration directory, but the Back Office remained reachable over the public internet. For production, restrict access through IP allowlisting at the web server or AWS WAF level, consider placing administrative access behind a VPN or bastion host, and enable Multi-Factor Authentication (MFA).
+
+6. **PHP Version Compatibility:** This deployment used PHP 8.3 on Ubuntu 24.04, and the PrestaShop installation, storefront, and Back Office were verified in that environment. However, the [official PrestaShop 8 system requirements](https://devdocs.prestashop-project.org/8/basics/installation/system-requirements/) list PHP 8.1 as the recommended version for the 8.0–8.2 branch and do not list PHP 8.2 or later as supported. Treat PHP 8.3 in this project as the tested deployment environment, not as an officially supported PrestaShop 8.2 configuration. For a new production deployment, choose a PrestaShop release and PHP version combination that is officially supported and receives security updates.
 
 ## Screenshots
 
