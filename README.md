@@ -163,7 +163,6 @@ After connecting to the EC2 instance:
    - `php-mbstring`
    - `php-soap`
    - `php-xml`
-   - `php-xmlrpc`
    - `php-zip`
 4. Set the PHP `memory_limit` to `512M`.
 5. Enable Apache's `mod_rewrite` module.
