@@ -66,6 +66,8 @@ Two security groups were created in the Europe (Stockholm) region, using the def
 
 ### Web server security group
 
+![Web server security group inbound rules](screenshots/01_Web_Server_Security_Group.png)
+
 The web server security group was configured with these inbound rules:
 
 | Protocol | Port | Source | Purpose |
@@ -78,6 +80,8 @@ SSH was restricted to the administrator's IP address rather than opened to the p
 
 ### Database security group
 
+![Database security group inbound rule](screenshots/02_Database_Security_Group.png)
+
 The database security group had one inbound rule:
 
 | Protocol | Port | Source | Purpose |
@@ -87,6 +91,8 @@ The database security group had one inbound rule:
 The database rule references the web server security group as its source. It does not allow MySQL connections from arbitrary public IP addresses.
 
 ## 2. Provision the Amazon RDS database
+
+![Amazon RDS database configuration](screenshots/04_RDS_Database_Configuration.png)
 
 A separate RDS database was created so that the application's data would not be stored on the public-facing EC2 instance.
 
@@ -119,6 +125,8 @@ The deployment used the RDS master account for the application connection. For a
 
 ## 3. Launch the EC2 web server
 
+![EC2 web server instance summary](screenshots/03_EC2_Web_Server_Summary.png)
+
 1. Open **Amazon EC2** and select **Launch instance**.
 2. Set the instance name to `PrestaShop-Web-Server`.
 3. Select **Ubuntu Server 24.04 LTS**.
@@ -138,6 +146,10 @@ ssh -i <path-to-key.pem> ubuntu@<EC2-PUBLIC-DNS-OR-IP>
 The SSH username for the Ubuntu image is `ubuntu`.
 
 ## 4. Install the web server environment
+
+![SSH connection to the Ubuntu EC2 server](screenshots/05_SSH_Connection_Success.png)
+
+![PrestaShop files deployed to the web root](screenshots/06_PrestaShop_Files_Deployed.png)
 
 After connecting to the EC2 instance:
 
@@ -164,6 +176,8 @@ After connecting to the EC2 instance:
 
 ## 5. Run the PrestaShop installation wizard
 
+![PrestaShop installer database connection test](screenshots/07_PrestaShop_RDS_Connection_Verified.png)
+
 1. Open the EC2 public DNS address in a browser using HTTP.
 2. Wait for the PrestaShop 8.2.9 Installation Assistant to load.
 3. Select **English** as the installation language and accept the licence terms.
@@ -187,6 +201,10 @@ After connecting to the EC2 instance:
 The database connection test confirmed that the EC2 application server could reach the separate RDS database over TCP port 3306.
 
 ## 6. Remove installation files after setup
+
+![PrestaShop installation directory removed](screenshots/08_Security_Hardening_Install_Folder_Deleted.png)
+
+![Remaining installer files removed](screenshots/08b_Installer_Files_Removed.png)
 
 After installation, reconnect to the EC2 instance over SSH.
 
@@ -216,6 +234,8 @@ The following checks were completed:
 
 ### Storefront
 
+![Deployed PrestaShop storefront](screenshots/09_Live_PrestaShop_Public_Storefront.png)
+
 - Opened the public storefront in a desktop browser.
 - Tested access using an external mobile data connection.
 - Confirmed that the storefront loaded.
@@ -223,6 +243,8 @@ The following checks were completed:
 - Confirmed that no HTTP 500 or database connection errors were displayed.
 
 ### Back Office
+
+![Authenticated PrestaShop Back Office dashboard](screenshots/10_PrestaShop_Back_Office_Dashboard.png)
 
 - Opened the PrestaShop Back Office login page.
 - Authenticated using the administrator credentials created during installation.
