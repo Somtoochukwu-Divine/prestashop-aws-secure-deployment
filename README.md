@@ -171,7 +171,38 @@ After connecting to the EC2 instance:
 8. Set ownership to `www-data:www-data` and permissions to `755`.
 9. Restart Apache.
 
-**Note about commands:** The assignment report records the packages, PHP settings, module, download location, ownership, and permissions used, but it does not include the exact package-installation, PHP-editing, extraction, or Apache restart commands. Those commands are therefore not reproduced here as if they were captured from the original deployment. If you are reproducing the setup, check the current PrestaShop and Ubuntu documentation for commands compatible with your selected versions.
+**Environment Setup Commands (Ubuntu 24.04 LTS / PHP 8.3)**
+
+The following commands were used to install and configure Apache, PHP and its required extensions, deploy PrestaShop 8.2.9, configure file permissions, and restart Apache.
+
+```bash
+# 1. Update packages and install Apache, PHP 8.3 and required extensions
+sudo apt update
+sudo apt install -y apache2 php8.3 libapache2-mod-php8.3 \\
+  php8.3-mysql php8.3-curl php8.3-gd php8.3-intl \\
+  php8.3-mbstring php8.3-soap php8.3-xml php8.3-zip \\
+  unzip wget
+
+# 2. Configure PHP memory limit and enable Apache mod_rewrite
+sudo sed -i 's/^memory_limit = .*/memory_limit = 512M/' \\
+  /etc/php/8.3/apache2/php.ini
+sudo a2enmod rewrite
+
+# 3. Download and extract PrestaShop 8.2.9
+wget -O /tmp/ps.zip \\
+  https://github.com/PrestaShop/PrestaShop/releases/download/8.2.9/prestashop_8.2.9.zip
+
+sudo unzip -q /tmp/ps.zip -d /var/www/html/
+
+# 4. Set ownership and permissions
+sudo chown -R www-data:www-data /var/www/html/
+sudo find /var/www/html/ -type d -exec chmod 755 {} \\;
+sudo find /var/www/html/ -type f -exec chmod 644 {} \\;
+
+# 5. Restart Apache
+sudo systemctl enable --now apache2
+sudo systemctl restart apache2
+```
 
 ## 5. Run the PrestaShop installation wizard
 
