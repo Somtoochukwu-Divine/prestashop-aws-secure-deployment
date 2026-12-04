@@ -269,11 +269,15 @@ The following checks were completed:
 
 ## Limitations and possible improvements
 
-- **HTTPS was not configured.** The storefront was accessed over HTTP. Although an inbound TCP 443 rule was present, TLS was not configured and the PrestaShop installer was set to SSL No.
-- **The RDS master account was used by the application.** A dedicated database account with limited permissions would be preferable for production.
-- **Default VPC:** The deployment used the default AWS VPC and did not include a custom private-subnet architecture.
-- **Single instances:** The deployment used one EC2 web server and one RDS database instance; high availability and redundancy were not configured.
-- **Back Office access-path hardening:** The administration interface was verified after authentication. Further access-path hardening can be considered.
+1. **HTTPS and Custom Domain:** The deployment currently uses the EC2 public DNS address over HTTP. For production, configure a custom domain, obtain an SSL/TLS certificate through AWS Certificate Manager (ACM) for use with an Application Load Balancer or another supported AWS integration, or use Let's Encrypt, and enforce HTTPS redirects.
+
+2. **Database Least-Privilege Access:** The deployment uses the RDS master account for the application connection. For production, create a dedicated MySQL user, such as `prestashop_user`, with only the permissions required by PrestaShop on the `prestashop` schema. These may include `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`, `ALTER`, `INDEX`, and `DROP`, subject to the application's installation, upgrade, and maintenance requirements.
+
+3. **Default VPC:** The deployment used the default AWS VPC and did not include a custom private-subnet architecture.
+
+4. **High Availability and Scalability:** The deployment uses a single EC2 web server and a single RDS database instance. For production, consider a Multi-AZ RDS deployment and an EC2 Auto Scaling Group behind an Application Load Balancer to improve availability and accommodate changing traffic levels.
+
+5. **Back Office Access-Path Hardening:** PrestaShop uses a randomized administration directory, but the Back Office remained reachable over the public internet. For production, restrict access through IP allowlisting at the web server or AWS WAF level, consider placing administrative access behind a VPN or bastion host, and enable Multi-Factor Authentication (MFA).
 
 ## Screenshots
 
