@@ -254,7 +254,7 @@ The following checks were completed:
 - **Single instances:** The deployment used one EC2 web server and one RDS database instance; high availability and redundancy were not configured.
 - **Back Office access-path hardening:** The administration interface was verified after authentication. Further access-path hardening can be considered.
 
-## Screenshots and supporting report
+## Screenshots
 
 Add reviewed and redacted screenshots to the `screenshots/` directory. The screenshots should not expose passwords, private keys, session tokens, AWS account identifiers, public IP addresses, database endpoints, or other sensitive environment details.
 
@@ -272,15 +272,12 @@ Add reviewed and redacted screenshots to the `screenshots/` directory. The scree
 | Storefront | `09_Live_PrestaShop_Public_Storefront.png` |
 | Back Office dashboard | `10_PrestaShop_Back_Office_Dashboard.png` |
 
-The formal assignment report can be added to `documentation/PrestaShop_AWS_Deployment_Report.pdf` after reviewing and redacting its screenshots and environment-specific details.
 
 ## Repository structure
 
 ```text
 prestashop-aws-secure-deployment/
 ├── README.md
-├── documentation/
-│   └── PrestaShop_AWS_Deployment_Report.pdf
 └── screenshots/
     ├── 01_Web_Server_Security_Group.png
     ├── 02_Database_Security_Group.png
