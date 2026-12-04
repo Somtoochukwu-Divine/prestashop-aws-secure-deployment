@@ -167,9 +167,10 @@ After connecting to the EC2 instance:
 4. Set the PHP `memory_limit` to `512M`.
 5. Enable Apache's `mod_rewrite` module.
 6. Download the official PrestaShop 8.2.9 release package from the PrestaShop GitHub releases to `/tmp/ps.zip`.
-7. Extract the application files into `/var/www/html/`.
-8. Set ownership to `www-data:www-data` and permissions to `755`.
-9. Restart Apache.
+7. Extract the downloaded release archive. It contains a second archive named `prestashop.zip`; extract that archive into `/var/www/html/` to deploy the application files.
+8. Remove Apache's default `index.html` page so it cannot take precedence over the PrestaShop application.
+9. Set ownership to `www-data:www-data`, directories to `755`, and files to `644`.
+10. Restart Apache.
 
 **Environment Setup Commands (Ubuntu 24.04 LTS / PHP 8.3)**
 
@@ -188,18 +189,23 @@ sudo sed -i 's/^memory_limit = .*/memory_limit = 512M/' \
   /etc/php/8.3/apache2/php.ini
 sudo a2enmod rewrite
 
-# 3. Download and extract PrestaShop 8.2.9
+# 3. Download the official PrestaShop 8.2.9 release archive
 wget -O /tmp/ps.zip \
   https://github.com/PrestaShop/PrestaShop/releases/download/8.2.9/prestashop_8.2.9.zip
 
-sudo unzip -q /tmp/ps.zip -d /var/www/html/
+# 4. Remove Apache's default page, if present
+sudo rm -f /var/www/html/index.html
 
-# 4. Set ownership and permissions
+# 5. Extract the release archive, then the application archive inside it
+sudo unzip -q /tmp/ps.zip -d /var/www/html/
+sudo unzip -q /var/www/html/prestashop.zip -d /var/www/html/
+
+# 6. Set ownership and permissions
 sudo chown -R www-data:www-data /var/www/html/
 sudo find /var/www/html/ -type d -exec chmod 755 {} \;
 sudo find /var/www/html/ -type f -exec chmod 644 {} \;
 
-# 5. Restart Apache
+# 7. Restart Apache
 sudo systemctl enable --now apache2
 sudo systemctl restart apache2
 ```
